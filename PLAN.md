@@ -1,44 +1,46 @@
-# ClauseLens build plan
+# ClauseLens project plan
 
-## Product
+## Product goal
 
-Help people review agreements by showing important clauses, obligations, dates and potential concerns alongside the source passage and page number. Answers should acknowledge when the document does not contain enough evidence. The application provides educational information and encourages professional review for legal decisions.
+Help people understand agreements by placing plain-language explanations close to the words and page where they appear. The visual direction uses the soft forest greens and warm light of the supplied reference image.
 
 ## First release
 
-1. A dashboard with a sample agreement and a document library.
-2. PDF upload with page-aware text extraction and clear feedback for scanned PDFs.
-3. A review workspace with findings by category, source quotations and page navigation.
-4. Questions answered using relevant document passages, with citations.
-5. Saved documents and review results that survive a restart.
-6. Tests, a reproducible local setup and a short demonstration guide.
+1. Responsive overview with a sample agreement, recent files, and clear review states.
+2. PDF upload and page-by-page text extraction.
+3. Group findings into obligations, dates, payments, clauses, and areas to review.
+4. Present each finding beside its supporting quotation and page.
+5. Answer document questions using relevant passages and show the sources.
+6. Store documents and findings in MongoDB when configured.
+7. Explain demo mode clearly when MongoDB is unavailable.
 
-## Proposed architecture
+## Architecture
 
-- React and Vite for the interface.
-- FastAPI for document operations and analysis endpoints.
-- SQLite for local document metadata, page text and findings.
-- PyMuPDF for PDF text extraction.
-- An analysis service with a deterministic sample mode and an optional model integration. Model output will be checked against source quotations.
+- React 19 and Vite for the interface.
+- Tailwind CSS 4 for layout and utility styles, with custom CSS for the glass surfaces and background treatment.
+- Python and FastAPI for the local API and PDF analysis.
+- PyMuPDF for text extraction with page numbers.
+- PyMongo for database storage.
+- Deterministic findings and passage search for the first release. Add model assistance after the evidence workflow is solid.
 
 ## Milestones
 
-### 1. Working foundation
+### Foundation
 
-Create the frontend and backend, persistent storage, a sample agreement and a repeatable local startup process.
+Create the theme, dashboard, API, MongoDB adapter, and synthetic sample agreement.
 
-### 2. Document review
+### Review workflow
 
-Implement PDF upload, extraction, structured findings and linked page navigation. Handle empty or scanned files explicitly.
+Add upload, text extraction, saved documents, and page-linked navigation.
 
-### 3. Evidence-based questions
+### Evidence and questions
 
-Retrieve relevant passages, produce answers with citations and surface insufficient evidence. Add optional model-generated analysis once the local workflow works.
+Add structured findings, verified quotations, passage retrieval, and document questions.
 
-### 4. Polish and verification
+### Finish
 
-Refine responsive layouts and loading states. Test extraction, citation matching, persistence and the main review flow. Document limitations and prepare a demo.
+Polish responsive layouts and states. Document startup, MongoDB configuration, and product limitations.
 
-## Scope decisions
+## Later opportunities
 
-Start with a single-user local application. Accounts, collaboration, OCR and hosted deployment can follow after the review workflow is validated. The initial release will preserve the distinction between extracted facts and model interpretations.
+OCR, a side-by-side PDF viewer, optional model-powered interpretation, report export, and shared workspaces.
