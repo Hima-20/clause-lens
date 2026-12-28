@@ -14,6 +14,7 @@ from pymongo import ASCENDING, MongoClient
 from pymongo.errors import PyMongoError
 
 from . import analysis
+from . import ai
 from .sample import SAMPLE_DOCUMENT
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
@@ -69,6 +70,10 @@ def get_document_with_pages(document_id: str):
 
 def save_document(document: dict):
     document["findings"] = analysis.analyze_pages(document["pages"])
+    if document.get("sample"):
+        document["summary"] = ai.fallback_summary(document["findings"])
+    else:
+        document["summary"] = ai.summarize_pages(document["pages"], document["findings"])
     document["status"] = "reviewed"
     document["reviewed_at"] = utc_now()
     document["updated_at"] = utc_now()
@@ -110,7 +115,7 @@ def health():
     return {
         "status": "ready",
         "storage": "mongodb" if mongo_collection is not None else "demo",
-        "ai": "document search",
+        "ai": "openai" if ai.configured() else "document search",
     }
 
 
@@ -200,7 +205,13 @@ def ask_document(document_id: str, payload: dict):
     document = get_document_with_pages(document_id)
     if document is None:
         raise HTTPException(404, "Document not found")
-    result = analysis.answer_question(document.get("pages", []), question)
+    sources = analysis.retrieve(document.get("pages", []), question, limit=6)
+    try:
+        result = ai.answer_question(document.get("pages", []), question, sources)
+    except Exception:
+        logger.exception("AI question response failed")
+        result = analysis.answer_question(document.get("pages", []), question)
+        result["mode"] = "document search fallback"
     return result
 
 

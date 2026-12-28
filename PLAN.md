@@ -21,7 +21,7 @@ Help people understand agreements by placing plain-language explanations close t
 - Python and FastAPI for the local API and PDF analysis.
 - PyMuPDF for text extraction with page numbers.
 - PyMongo for database storage.
-- Deterministic findings and passage search for the first release. Add model assistance after the evidence workflow is solid.
+- Rule-based clause signals plus optional OpenAI Responses API summaries and passage-grounded answers. Exact cited passages are validated against extracted text.
 
 ## Milestones
 
@@ -43,4 +43,4 @@ Polish responsive layouts and states. Document startup, MongoDB configuration, a
 
 ## Later opportunities
 
-OCR, a side-by-side PDF viewer, optional model-powered interpretation, report export, and shared workspaces.
+OCR, a side-by-side PDF viewer, report export, and shared workspaces.

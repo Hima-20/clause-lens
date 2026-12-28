@@ -10,7 +10,7 @@ ClauseLens is a local-first workspace for reviewing agreements. The visual direc
 - Questions answered by matching passages, with page-linked source excerpts
 - MongoDB persistence when configured, plus clearly labeled in-memory demo mode
 
-The initial analysis is deterministic and rule based. It is not connected to a generative AI model and is not legal advice. Scanned PDFs need OCR, which is not included yet. The review UI keeps extracted passages beside findings so they can be checked against the agreement.
+When configured, ClauseLens uses the OpenAI Responses API to summarize uploaded PDFs and answer questions using retrieved agreement passages. It validates returned citations against those source excerpts. Without an API key, the app keeps the local rule-based findings and passage search available. API use sends extracted text from uploaded agreements to OpenAI; configure this only for documents you are allowed to share with that provider. Scanned PDFs need OCR, which is not included yet. ClauseLens is a review aid, not legal advice.
 
 ## Run locally on Windows
 
@@ -37,7 +37,7 @@ Start the API in one terminal:
 
 ```powershell
 cd backend
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
 Start the interface in another terminal:
@@ -47,11 +47,11 @@ cd frontend
 npm run dev
 ```
 
-Open the local address Vite prints, usually `http://127.0.0.1:5173/`. API documentation is at `http://127.0.0.1:8000/docs`.
+Open `http://127.0.0.1:5174/`. API documentation is at `http://127.0.0.1:8001/docs`.
 
 ## MongoDB
 
-Copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` to your MongoDB connection string. The default database name is `clauselens`; set `MONGODB_DATABASE` to change it. Keep `.env` out of Git. Without a reachable MongoDB instance, ClauseLens starts in demo mode and stores uploads in memory until the API stops.
+Copy `backend/.env.example` to `backend/.env` (PowerShell: `Copy-Item backend/.env.example backend/.env`). Set `OPENAI_API_KEY` to an API key and optionally change `OPENAI_MODEL` (default `gpt-4.1-mini`) to enable LLM summaries and answers. Keep this key private and out of Git. Requests send extracted agreement text to the OpenAI API. If AI is unavailable or no key is configured, the app falls back to local search. Set `MONGODB_URI` to your MongoDB connection string to persist uploaded documents. The default database name is `clauselens`; set `MONGODB_DATABASE` to change it. Without a reachable MongoDB instance, uploads are kept in memory until the API stops.
 
 ## Project plan
 
